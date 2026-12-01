@@ -11,6 +11,7 @@ These skills teach AI coding assistants (Zed, Claude Code, Cursor, Copilot, Code
 | **[`jcore-plugin`](./jcore-plugin)** | Conventions, architecture, scaffolding, migration, and release pipeline for J&Co Digital's `jcore-*` WordPress plugins (`jcore-turva`, `jcore-maailma`, `jcore-portti`, and siblings). |
 | **[`jcore-timber2`](./jcore-timber2)** | Upgrading a JCORE site project (jcore2 parent theme + child theme) from Timber 1.x to 2.x: the `timber2/<branch>` jcore2 branches, Composer/PHP changes, porting the child theme, and a Timber 1 pattern scanner (`scripts/scan-timber1.sh`). |
 | **[`jcore3`](./jcore3)** | Building a JCORE3 WordPress site (Ilme base theme, jcore/ydin, Lohko and Ruudukko blocks): reading the technical plan, Figma design tokens into theme.json, base block styles, templates and patterns, post types, footer, multisite, and deployment. |
+| **[`jcore2-to-jcore3`](./jcore2-to-jcore3)** | Converting a JCORE2 site (jcore2 parent + child theme, ACF and Bootstrap blocks) to JCORE3 on the same content: an inventory script for the old site, the JCORE2 → JCORE3 feature and block map, a re-runnable content converter that runs in the new site's block editor (`scripts/convert-content.js`), and the cutover. Builds on `jcore3`. |
 
 ---
 

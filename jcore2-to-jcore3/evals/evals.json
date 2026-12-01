@@ -1,0 +1,33 @@
+{
+  "skill_name": "jcore2-to-jcore3",
+  "evals": [
+    {
+      "id": 1,
+      "name": "start-conversion",
+      "prompt": "We're converting this jcore2 site to jcore3. Where do we start?",
+      "expected_output": "Runs scripts/inventory.php in the old project's container (after jcore start, without pulling from production unless the user agrees) and reads it: ACF blocks with fields, Bootstrap rows, classes, colour slugs, widgets, Customizer settings, post types. Proposes a new <project>-new repo from the jcore3 template on a copy of the old local database (jcore run wp db export - into .jcore/sql/update.sql, jcore pull db, dbPrefix from the old site), keeping post type, taxonomy and field slugs. Asks for the technical plan and whether there is a new design or the live site is the design. Does not create the GitHub repository or touch the live server without asking.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "colour-slugs-by-value",
+      "prompt": "Map the old content colours to the new palette.",
+      "expected_output": "Reads the inventory's colour slugs and the Customizer values (wp theme mod get jcore_color_<slug>), notices that JCORE2 slugs don't mean their names (e.g. dark is #ffffff, success is the brand red), maps by value to the new role-named palette slugs in the transforms' colors map, and points out chained entries (primary → dark, dark → white) that the report's `chains` lists and why conversions run on a fresh database import.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "convert-acf-accordion",
+      "prompt": "Write the transform for our acf/accordion block and run the conversion.",
+      "expected_output": "Reads the block's fields from the inventory (repeater rows such as categories_N_heading / categories_N_content), writes a transform in bin/jcore2-migrate/transforms.js using h.rows, h.html and h.uid that returns the accordion container with items, using the block names the project's Lohko registers (lohko/ or jcore/ for Lohko < 1.0.0). Runs run-in-editor.cjs with a dry run first, reads remaining/errors/warnings, and only saves (dryRun false) after the dry run is clean; for the next round re-imports the old database rather than reconverting.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "footer-widgets",
+      "prompt": "The old footer is four widget areas. How do we get that into the new site?",
+      "expected_output": "Maps each footer-* widget area to one Global Content post per footer column (footer-left, footer-middle, footer-middle-2, footer-right), created from the block markup in widget_block, and uses lohko/footer with columns 4 (a change in the project's Lohko copy, per the jcore3 footer reference), registers the footer_middle_2 menu location, converts the new posts with the content converter, and moves the jcore_footer_* Customizer colours into the footer part.",
+      "files": []
+    }
+  ]
+}
