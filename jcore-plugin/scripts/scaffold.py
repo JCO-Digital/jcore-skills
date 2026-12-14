@@ -97,7 +97,8 @@ def main() -> int:
         metavar="SLUG",
         help="With --taika: WordPress.org plugins the abilities need active to register (e.g. advanced-custom-fields).",
     )
-    parser.add_argument("--tested", default="7.1", help='"Tested up to" WordPress version (default 7.1).')
+    # Plugin Check fails a value behind the current WordPress release: raise it when a new one ships.
+    parser.add_argument("--tested", default="7.2", help='"Tested up to" WordPress version (default 7.2).')
     parser.add_argument("--port", help="Playground port (default: derived from the slug).")
     parser.add_argument("--diff", action="store_true", help="Show differences against existing files; write nothing.")
     args = parser.parse_args()
